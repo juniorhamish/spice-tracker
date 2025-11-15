@@ -16,7 +16,7 @@ jobs:
     strategy:
       matrix:
         node-version: [lts/krypton, latest]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+        # See the supported Node.js release schedule at https://nodejs.org/en/about/releases/
     steps:
       - uses: actions/checkout@v5
         with:
@@ -30,6 +30,9 @@ jobs:
       - run: npm run build --if-present
       - run: npm run lint
       - run: npm run test:ci
+      - name: Report Coverage
+        if: always()
+        uses: davelosert/vitest-coverage-report-action@v2
       - name: SonarQubeScan
         uses: SonarSource/sonarqube-scan-action@40f5b61913e891f9d316696628698051136015be
         if: ${{ matrix.node-version == 'lts/krypton' }}

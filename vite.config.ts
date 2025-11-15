@@ -25,7 +25,8 @@ export default defineConfig({
     setupFiles: './setupTests.ts',
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'json', 'html', 'lcov'],
+      reporter: ['text', 'json', 'html', 'lcov', 'json-summary'],
+      reportOnFailure: true,
     },
   },
 });
