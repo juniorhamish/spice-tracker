@@ -13,7 +13,7 @@
     "test:ci": "vitest run --coverage"
   },
   "dependencies": {
-    "@auth0/auth0-react": "^2.8.0",
+    "@auth0/auth0-react": "^2.9.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
